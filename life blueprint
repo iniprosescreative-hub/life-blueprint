@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Blueprint 2027 · Simple Edition</title>
+<style>
+:root{
+  --ink:#1f2933;--muted:#5f6f7d;--line:#e3e8ed;--paper:#f4f5f2;--card:#ffffff;
+  --navy:#233447;--maroon:#754452;--olive:#6c8264;--soft-green:#eef4eb;
+  --shadow:0 6px 24px rgba(24,39,52,.05)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:24px max(20px,calc((100vw - 1140px)/2)) 22px}
+.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#d9c39e;font-weight:700}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.12;margin:6px 0 8px;letter-spacing:-.025em}
+header p{max-width:740px;color:#dce3e9;margin:0;font-size:14px}
+.wrap{max-width:1140px;margin:auto;padding:18px 18px 64px}
+
+.tabs{display:flex;gap:8px;overflow:auto;padding:6px 0 16px;position:sticky;top:0;background:var(--paper);z-index:10;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer;transition:.15s}
+.tabs button:hover,.btn:hover{border-color:#b6c2cc}
+.tabs button.active,.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.sm{padding:6px 11px;font-size:12px}
+
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.kicker{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+h2{font-size:22px;letter-spacing:-.02em;margin:4px 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.goal{font-size:18px;line-height:1.45;font-weight:700;margin:6px 0 10px}
+
+.grid-2{display:grid;grid-template-columns:1.35fr .95fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#f7f9fa;border:1px solid #ebeff2;border-radius:12px;padding:12px}
+.stat b{display:block;font-size:22px}
+.progress{height:8px;border-radius:20px;background:#e8ecef;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--olive);width:0;transition:width .25s}
+
+.area-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;cursor:pointer;text-align:left;transition:.15s}
+.area-card:hover{border-color:#9aa8b4;transform:translateY(-1px)}
+.area-card b{display:block;margin-bottom:4px;font-size:14px}
+.area-card span{font-size:12px;color:var(--muted);display:block}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 16px}
+input,textarea,select{font:inherit;border:1px solid #d7dfe5;border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--olive);margin-top:2px;cursor:pointer}
+
+.habit-list{display:grid;gap:8px}
+.habit{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+.habit.done{background:var(--soft-green);border-color:#d6e4d0}
+.habit.done .habit-name{text-decoration:line-through;color:#667562}
+.habit-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{font-size:11px;border-radius:999px;padding:3px 9px;background:#eff2f5;color:#52606b;white-space:nowrap;border:none;cursor:pointer}
+.pill.anchor{background:#fdf3df;color:#8a5a14;font-weight:700}
+
+.mandala-wrap{overflow:auto;padding-bottom:6px}
+.mandala{display:grid;grid-template-columns:repeat(9,minmax(78px,1fr));gap:5px;min-width:720px}
+.cell{min-height:68px;background:#f3f6f8;border:1px solid #e3e8ec;border-radius:8px;padding:6px 5px;text-align:center;display:flex;align-items:center;justify-content:center;font-size:10.5px;line-height:1.22}
+.cell.area{background:var(--maroon);color:#fff;font-weight:700;font-size:11px}
+.cell.domain{background:#dde5ec;color:var(--ink);font-weight:700;font-size:10px}
+.cell.center{background:var(--navy);color:#fff;font-weight:800;font-size:11.5px}
+.cell.habit{background:#fff}
+
+.goal-row{display:grid;grid-template-columns:190px 1fr 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.goal-row:last-child{border-bottom:none}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}
+textarea{min-height:68px;resize:vertical}
+
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+th{background:#f5f7f8;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#52616d}
+
+.board{display:grid;grid-template-columns:repeat(4,minmax(210px,1fr));gap:12px;overflow:auto;padding-bottom:6px}
+.col{background:#f5f7f8;border:1px solid var(--line);border-radius:14px;padding:11px;min-height:180px}
+.task{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0}
+.task h4{margin:0 0 4px;font-size:14px}
+.task p{margin:4px 0;font-size:12px;color:var(--muted)}
+.task-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{display:inline-block;font-size:10px;border-radius:99px;padding:2px 8px;background:#eef2f5;color:#53626d;margin-right:4px}
+.notice{background:#f9f5ec;border:1px solid #ece0c6;border-radius:12px;padding:12px;font-size:13px;color:#4f4635}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:860px){
+  .grid-2,.grid-3,.grid-4,.goal-row,.review-grid{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(4,240px)}
+}
+@media print{
+  .tabs,.toolbar,.actions,button,.toast{display:none!important}
+  .panel{display:block!important;page-break-after:always}
+  .card{box-shadow:none;break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Personal operating system · 2027</div>
+  <h1>Life Blueprint</h1>
+  <p>Sistem sederhana untuk menghubungkan arah hidup, kebiasaan jangkar, target 2027, dan eksekusi proyek mingguan (Sprint 7 hari).</p>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="overview">Overview</button>
+    <button data-tab="habits">Habits & Mandala</button>
+    <button data-tab="goals">Goals & Roadmap</button>
+    <button data-tab="sprint">Sprint 7 Hari</button>
+    <button data-tab="review">Check-in & Review</button>
+    <button data-tab="data">Data & Panduan</button>
+  </nav>
+
+  <!-- 1. OVERVIEW -->
+  <section class="panel active" id="overview">
+    <div class="grid-2">
+      <div class="card">
+        <div class="kicker">Central goal · 2027</div>
+        <h2>Kehidupan yang ingin dibangun</h2>
+        <div class="goal">Menjadi pribadi yang merdeka secara finansial, sehat secara fisik dan emosional, hadir untuk keluarga, terus bertumbuh, produktif berkarya, profesional dalam karier, dan dekat dengan Tuhan.</div>
+        <p class="muted" style="margin:0">Fokus pada keseimbangan dan konsistensi bertahap—bukan kesempurnaan instan.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Ringkasan progres</div>
+        <div class="grid-3" style="margin-top:10px">
+          <div class="stat"><b id="doneCount">0</b><span class="small">Habit aktif</span></div>
+          <div class="stat"><b id="anchorCount">0</b><span class="small">Habit jangkar</span></div>
+          <div class="stat"><b id="sprintStat">—</b><span class="small" id="sprintSub">Belum ada sprint</span></div>
+        </div>
+        <div style="margin:14px 0 6px" class="progress"><span id="overallProgress"></span></div>
+        <div class="small" id="progressText">0% dari 64 kebiasaan ditandai selesai</div>
+        <div class="actions">
+          <button class="btn primary sm" onclick="goTab('sprint')">Buka Sprint 7 Hari</button>
+          <button class="btn sm" onclick="goTab('habits')">Atur Habit Jangkar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">8 area kehidupan</div>
+      <h2>Klik area untuk melihat kebiasaannya</h2>
+      <div class="grid-4" id="areaCards"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">90-day focus</div>
+      <h2>3 prioritas 90 hari ke depan</h2>
+      <div id="priorityRows"></div>
+    </div>
+  </section>
+
+  <!-- 2. HABITS & MANDALA -->
+  <section class="panel" id="habits">
+    <div class="card">
+      <div class="kicker">Habit library</div>
+      <h2>Bank 64 kebiasaan</h2>
+      <p class="muted" style="margin:0 0 8px">Tandai <b>Jangkar</b> untuk 4–6 kebiasaan utama yang difokuskan dulu, lalu centang saat dijalankan.</p>
+      <div class="toolbar">
+        <select id="areaFilter" style="max-width:190px"><option value="all">Semua area</option></select>
+        <select id="freqFilter" style="max-width:165px">
+          <option value="all">Semua frekuensi</option>
+          <option>Harian</option><option>Mingguan</option><option>Bulanan</option><option>Triwulanan</option>
+        </select>
+        <input id="habitSearch" placeholder="Cari kebiasaan..." style="max-width:230px">
+        <button class="btn sm" id="anchorOnlyBtn" onclick="toggleAnchorFilter()">Filter: Semua</button>
+      </div>
+      <div id="habitGroups"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Visual map</div>
+      <h2>Mandala Chart 9×9</h2>
+      <p class="muted">Pusat adalah identitas hidup; 8 blok di sekelilingnya memuat 8 tindakan per area.</p>
+      <div class="mandala-wrap"><div class="mandala" id="mandalaGrid"></div></div>
+    </div>
+  </section>
+
+  <!-- 3. GOALS & ROADMAP -->
+  <section class="panel" id="goals">
+    <div class="card">
+      <div class="kicker">SMART Goals 2027</div>
+      <h2>Target terukur per area</h2>
+      <p class="muted">Isi kondisi awal (baseline) dan target 31 Desember 2027. Tersimpan otomatis.</p>
+      <div id="smartRows"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Annual roadmap</div>
+      <h2>Arah per kuartal 2027</h2>
+      <div id="roadmapRows"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">12-month execution</div>
+      <h2>Fokus bulanan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bulan</th><th>Tema</th><th>Tiga aksi penting</th><th>Status</th></tr></thead>
+          <tbody id="monthRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SPRINT 7 HARI -->
+  <section class="panel" id="sprint">
+    <div class="card">
+      <div class="kicker">Sprint aktif</div>
+      <h2 id="sprintTitle">Belum ada sprint aktif</h2>
+      <p class="muted" id="sprintMeta">Buat proyek, tambahkan task kecil, lalu mulai sprint 7 hari.</p>
+      <div class="grid-4" style="margin:12px 0">
+        <div class="stat"><b id="sActiveTasks">0</b><span class="small">Task di sprint</span></div>
+        <div class="stat"><b id="sDoneTasks">0</b><span class="small">Task selesai</span></div>
+        <div class="stat"><b id="sDaysLeft">—</b><span class="small">Hari tersisa</span></div>
+        <div class="stat"><b id="sRate">0%</b><span class="small">Penyelesaian</span></div>
+      </div>
+      <div class="progress"><span id="sBar"></span></div>
+      <div class="notice" style="margin-top:12px">Aturan main: batasi proyek aktif 1–3. Sprint 7 hari adalah siklus eksperimen terukur—task yang belum tuntas bisa dievaluasi atau dijadwalkan ulang tanpa rasa bersalah.</div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Sprint board</div>
+      <h2>Papan eksekusi mingguan</h2>
+      <div class="board" id="boardColumns"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="kicker">1 · Proyek & Sprint Planning</div>
+        <h3>Buat proyek & mulai sprint 7 hari</h3>
+        <div class="review-grid">
+          <div><label class="field-label">Nama proyek</label><input id="projectName" placeholder="Contoh: Rilis produk digital"></div>
+          <div><label class="field-label">Area</label>
+            <select id="projectDomain">
+              <option>Financial</option><option>ASN Career</option><option>Personal Brand</option>
+              <option>Family</option><option>Personal Growth</option><option>Health</option>
+              <option>Creative Business</option><option>Spiritual</option><option>Lintas domain</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions"><button class="btn sm" onclick="addProject()">+ Tambah proyek</button></div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+        <div class="review-grid">
+          <div><label class="field-label">Proyek fokus sprint</label><select id="sprintProject"></select></div>
+          <div><label class="field-label">Tanggal mulai</label><input type="date" id="sprintStart"></div>
+        </div>
+        <div style="margin-top:10px"><label class="field-label">Sprint Goal (1 hasil utama dalam 7 hari)</label><input id="sprintGoal" placeholder="Dalam 7 hari, saya menyelesaikan..."></div>
+        <div class="actions"><button class="btn primary" onclick="startSprint()">Mulai / perbarui sprint 7 hari</button></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">2 · Backlog & Task</div>
+        <h3>Tambah task</h3>
+        <div class="review-grid">
+          <div><label class="field-label">Nama task</label><input id="taskTitle" placeholder="Contoh: Susun kerangka materi"></div>
+          <div><label class="field-label">Proyek</label><select id="taskProject"></select></div>
+          <div><label class="field-label">Estimasi</label>
+            <select id="taskEstimate">
+              <option value="15m">15 menit</option><option value="30m">30 menit</option>
+              <option value="1h" selected>1 jam</option><option value="2h">2 jam</option><option value="3h+">3 jam+</option>
+            </select>
+          </div>
+          <div><label class="field-label">Prioritas</label>
+            <select id="taskPriority">
+              <option value="High">Tinggi</option><option value="Medium" selected>Menengah</option><option value="Low">Rendah</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px"><label class="field-label">Kriteria selesai (opsional)</label><input id="taskDefinition" placeholder="Bukti task ini selesai..."></div>
+        <div class="actions"><button class="btn primary sm" onclick="addTask()">+ Tambah ke backlog</button></div>
+
+        <div class="toolbar" style="margin-top:16px">
+          <select id="backlogFilter" style="max-width:155px">
+            <option value="all">Semua status</option><option value="backlog">Backlog</option>
+            <option value="sprint">Di sprint</option><option value="done">Done</option>
+          </select>
+          <select id="backlogProjectFilter" style="max-width:190px"><option value="all">Semua proyek</option></select>
+        </div>
+        <div id="backlogList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CHECK-IN & REVIEW -->
+  <section class="panel" id="review">
+    <div class="card">
+      <div class="kicker">Daily Scrum · 5 menit</div>
+      <h2>Daily check-in</h2>
+      <div class="review-grid">
+        <div><label class="field-label">Progres sejak check-in terakhir</label><textarea id="dailyYesterday" placeholder="Apa yang sudah bergerak?"></textarea></div>
+        <div><label class="field-label">Fokus utama hari ini (1–3 hal)</label><textarea id="dailyToday" placeholder="Apa yang akan dikerjakan hari ini?"></textarea></div>
+        <div><label class="field-label">Hambatan yang muncul</label><textarea id="dailyBlocker" placeholder="Waktu, energi, informasi, atau kendala lain..."></textarea></div>
+        <div><label class="field-label">Skor energi hari ini</label>
+          <select id="dailyEnergy">
+            <option value="1">1 · Sangat rendah</option><option value="2">2 · Rendah</option>
+            <option value="3" selected>3 · Cukup</option><option value="4">4 · Baik</option><option value="5">5 · Sangat baik</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions"><button class="btn primary" onclick="saveDaily()">Simpan check-in hari ini</button></div>
+      <div id="dailyHistory" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Weekly review</div>
+      <h2>Evaluasi mingguan</h2>
+      <div class="review-grid" id="weeklyFields"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Monthly review & sprint closing</div>
+      <h2>Evaluasi bulanan & tutup sprint</h2>
+      <label class="field-label" style="max-width:220px">Pilih bulan evaluasi</label>
+      <select id="reviewMonth" style="max-width:220px"></select>
+      <div class="review-grid" id="monthlyFields" style="margin-top:12px"></div>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+      <h3>Catatan penutupan sprint aktif</h3>
+      <div class="review-grid">
+        <div><label class="field-label">Hasil yang benar-benar selesai</label><textarea id="revOutput"></textarea></div>
+        <div><label class="field-label">Bukti / pembelajaran / hambatan</label><textarea id="revLesson"></textarea></div>
+        <div><label class="field-label">Start / Stop / Continue</label><textarea id="revRetro"></textarea></div>
+        <div><label class="field-label">Eksperimen sprint berikutnya</label><textarea id="revExp"></textarea></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="saveSprintNote()">Simpan catatan sprint</button>
+        <button class="btn" onclick="closeSprint()">Tutup sprint aktif</button>
+      </div>
+      <div id="sprintHistory" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 6. DATA & PANDUAN -->
+  <section class="panel" id="data">
+    <div class="card">
+      <div class="kicker">Prinsip praktis</div>
+      <h2>Cara memakai Life Blueprint tanpa kewalahan</h2>
+      <p>1. <b>Mulai dari 4–6 Habit Jangkar:</b> Jangan memaksa 64 kebiasaan sekaligus. Kunci ritme dasar dulu.</p>
+      <p>2. <b>Kerjakan 1 Fokus per Sprint 7 Hari:</b> Pilih satu proyek utama, tulis 1 Sprint Goal yang jelas, dan tarik task yang realistis sesuai waktu luang.</p>
+      <p style="margin-bottom:0">3. <b>Backup Berkala:</b> Data disimpan di browser perangkat ini. Ekspor JSON secara berkala agar aman saat ganti perangkat atau bersihkan cache.</p>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Backup & ekspor</div>
+      <h2>Kelola data lokal</h2>
+      <div class="actions">
+        <button class="btn primary" onclick="exportBackup()">Ekspor backup JSON</button>
+        <label class="btn" style="cursor:pointer">Pulihkan backup JSON<input type="file" accept="application/json" style="display:none" onchange="importBackup(this.files[0])"></label>
+        <button class="btn" onclick="window.print()">Cetak / Save as PDF</button>
+        <button class="btn" onclick="resetAllData()">Reset semua data</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Tersimpan</div>
+
+<script>
+const AREAS=[
+  {"name":"Financial","goal":"Membangun kebebasan finansial","habits":[
+    {"name":"Mencatat setiap pengeluaran harian","frequency":"Harian","minimum":"Catat minimal satu transaksi atau total pengeluaran hari ini.","cue":"Setelah transaksi / sebelum tidur","target":"5 hari/minggu"},
+    {"name":"Mengecek saldo dan kondisi keuangan","frequency":"Mingguan","minimum":"Lihat saldo rekening, e-wallet, dan kewajiban tanpa menghakimi diri.","cue":"Minggu malam","target":"1 kali/minggu"},
+    {"name":"Membuat anggaran bulanan","frequency":"Bulanan","minimum":"Tentukan batas pengeluaran untuk kebutuhan, keluarga, tabungan, dan tujuan.","cue":"Tanggal 1–3 setiap bulan","target":"1 kali/bulan"},
+    {"name":"Menyisihkan uang untuk tabungan saat menerima penghasilan","frequency":"Bulanan","minimum":"Transfer nominal realistis ke tabungan segera setelah gajian.","cue":"Hari gajian","target":"Setiap gajian"},
+    {"name":"Mengevaluasi pengeluaran tidak penting","frequency":"Mingguan","minimum":"Pilih satu pengeluaran yang bisa dikurangi atau dihentikan.","cue":"Saat review mingguan","target":"1 kali/minggu"},
+    {"name":"Mencatat perkembangan pelunasan utang","frequency":"Bulanan","minimum":"Perbarui saldo utang dan rencana pembayarannya; jika tidak ada utang, catat nihil.","cue":"Saat tutup buku bulanan","target":"1 kali/bulan"},
+    {"name":"Belajar satu konsep keuangan pribadi","frequency":"Mingguan","minimum":"Pelajari satu konsep dan tulis satu hal yang akan diterapkan.","cue":"Sesi belajar mingguan","target":"1 kali/minggu"},
+    {"name":"Mengevaluasi aset, tabungan, dan kekayaan bersih","frequency":"Bulanan","minimum":"Perbarui aset, tabungan, investasi, dan kewajiban untuk melihat net worth.","cue":"Akhir bulan","target":"1 kali/bulan"}
+  ]},
+  {"name":"ASN Career","goal":"Menjadi ASN Penghulu yang kompeten dan profesional","habits":[
+    {"name":"Mempelajari regulasi atau pengetahuan kepenghuluan","frequency":"Mingguan","minimum":"Baca satu bagian regulasi/pedoman dan catat poin praktisnya.","cue":"Sesi belajar kerja","target":"1 kali/minggu"},
+    {"name":"Menyelesaikan pekerjaan prioritas","frequency":"Harian","minimum":"Tentukan tiga prioritas kerja dan mulai dari yang paling penting.","cue":"Awal jam kerja","target":"4 hari/minggu"},
+    {"name":"Mendokumentasikan pekerjaan dan pencapaian profesional","frequency":"Mingguan","minimum":"Simpan bukti kerja, hasil, pembelajaran, atau umpan balik secara rapi.","cue":"Jumat sore","target":"1 kali/minggu"},
+    {"name":"Meningkatkan kualitas pelayanan masyarakat","frequency":"Harian","minimum":"Lakukan satu tindakan kecil yang membuat layanan lebih jelas, ramah, atau tertib.","cue":"Saat melayani","target":"3 hari/minggu"},
+    {"name":"Melatih komunikasi dan penyelesaian masalah","frequency":"Mingguan","minimum":"Refleksikan satu percakapan/mediasi dan apa yang bisa diperbaiki.","cue":"Akhir pekan","target":"1 kali/minggu"},
+    {"name":"Mempelajari kepemimpinan dan manajemen organisasi","frequency":"Bulanan","minimum":"Pelajari satu topik manajemen atau kepemimpinan dan simpulkan penerapannya.","cue":"Sesi belajar bulanan","target":"1 kali/bulan"},
+    {"name":"Membangun relasi profesional","frequency":"Bulanan","minimum":"Jaga komunikasi dengan satu rekan/mentor/pemangku kepentingan secara tulus.","cue":"Saat ada kesempatan","target":"2 kali/bulan"},
+    {"name":"Mengevaluasi kompetensi dan perkembangan karier","frequency":"Triwulanan","minimum":"Tinjau kompetensi, pengalaman, dan pilihan pengembangan tanpa memaksakan jabatan.","cue":"Akhir kuartal","target":"1 kali/kuartal"}
+  ]},
+  {"name":"Personal Brand","goal":"Membangun reputasi kreator yang bernilai","habits":[
+    {"name":"Mengumpulkan satu ide konten","frequency":"Harian","minimum":"Simpan satu ide, pertanyaan audiens, atau pengamatan tentang relasi dan EI.","cue":"Saat menemukan ide","target":"5 hari/minggu"},
+    {"name":"Mengamati isu relationship dan emotional intelligence","frequency":"Harian","minimum":"Baca/tonton satu sumber atau diskusi dan catat sudut pandang sendiri.","cue":"Waktu konsumsi konten","target":"3 hari/minggu"},
+    {"name":"Melatih hook dan storytelling","frequency":"Mingguan","minimum":"Tulis tiga alternatif hook atau satu kerangka cerita.","cue":"Sesi produksi","target":"1 kali/minggu"},
+    {"name":"Berlatih berbicara di depan kamera","frequency":"Mingguan","minimum":"Rekam latihan 5–10 menit; tidak wajib dipublikasikan.","cue":"Sesi latihan","target":"2 kali/minggu"},
+    {"name":"Membuat dan memublikasikan konten","frequency":"Mingguan","minimum":"Produksi dan publikasikan konten sesuai kapasitas dan kalender.","cue":"Slot produksi","target":"2 kali/minggu sebagai titik awal"},
+    {"name":"Berinteraksi dengan audiens","frequency":"Harian","minimum":"Balas komentar/DM dengan perhatian, tanpa harus terus online.","cue":"Slot interaksi","target":"3 hari/minggu"},
+    {"name":"Menganalisis performa konten","frequency":"Mingguan","minimum":"Tinjau reach, saves, shares, retention, komentar, dan pelajaran konten.","cue":"Akhir pekan","target":"1 kali/minggu"},
+    {"name":"Mengembangkan kolaborasi atau peluang narasumber","frequency":"Bulanan","minimum":"Lakukan satu langkah membangun peluang kolaborasi, undangan, atau jejaring.","cue":"Sesi outreach","target":"1 kali/bulan"}
+  ]},
+  {"name":"Family","goal":"Menjadi suami dan ayah yang hadir","habits":[
+    {"name":"Waktu khusus tanpa ponsel bersama keluarga","frequency":"Harian","minimum":"Berikan 15–20 menit perhatian penuh kepada istri/anak.","cue":"Setelah pulang kerja","target":"5 hari/minggu"},
+    {"name":"Mendengarkan cerita istri","frequency":"Harian","minimum":"Tanyakan kabar dan dengarkan tanpa buru-buru memberi solusi.","cue":"Waktu santai bersama","target":"3 hari/minggu"},
+    {"name":"Bermain aktif dengan anak","frequency":"Harian","minimum":"Ikuti permainan anak dan hadir tanpa distraksi.","cue":"Setelah aktivitas rumah","target":"5 hari/minggu"},
+    {"name":"Membaca buku atau mendongeng bersama anak","frequency":"Harian","minimum":"Baca buku atau bercerita singkat sesuai usia anak.","cue":"Menjelang tidur","target":"4 hari/minggu"},
+    {"name":"Mempelajari prinsip parenting","frequency":"Mingguan","minimum":"Pelajari satu topik perkembangan anak/pola asuh dan diskusikan bersama pasangan.","cue":"Sesi belajar","target":"1 kali/minggu"},
+    {"name":"Quality time berdua dengan istri","frequency":"Mingguan","minimum":"Sediakan waktu berdua meski sederhana, di rumah atau di luar.","cue":"Waktu yang disepakati","target":"1 kali/minggu"},
+    {"name":"Merencanakan aktivitas keluarga","frequency":"Mingguan","minimum":"Rencanakan satu aktivitas sederhana untuk akhir pekan.","cue":"Kamis/Jumat","target":"1 kali/minggu"},
+    {"name":"Mengevaluasi kebutuhan dan perkembangan keluarga","frequency":"Bulanan","minimum":"Diskusikan pendidikan, kesehatan, keuangan, kebutuhan anak, dan hubungan.","cue":"Akhir bulan","target":"1 kali/bulan"}
+  ]},
+  {"name":"Personal Growth","goal":"Mengembangkan kecerdasan emosional, komunikasi, dan coaching","habits":[
+    {"name":"Melakukan emotional check-in","frequency":"Harian","minimum":"Namai emosi, pemicunya, dan kebutuhan yang ada di baliknya.","cue":"Pagi atau malam","target":"5 hari/minggu"},
+    {"name":"Menunda respons saat emosional","frequency":"Harian","minimum":"Ambil jeda, atur napas, lalu pilih respons yang sesuai nilai diri.","cue":"Saat terpicu","target":"Saat diperlukan"},
+    {"name":"Menulis jurnal refleksi","frequency":"Harian","minimum":"Tulis 3–5 kalimat tentang kejadian, emosi, pembelajaran, dan langkah berikutnya.","cue":"Sebelum tidur","target":"4 hari/minggu"},
+    {"name":"Melatih active listening","frequency":"Harian","minimum":"Ulangi inti pesan lawan bicara sebelum memberi tanggapan.","cue":"Dalam percakapan","target":"3 hari/minggu"},
+    {"name":"Berlatih public speaking","frequency":"Mingguan","minimum":"Bicara 5 menit dengan satu topik, struktur pembuka-isi-penutup.","cue":"Sesi latihan","target":"2 kali/minggu"},
+    {"name":"Mempelajari teknik coaching","frequency":"Mingguan","minimum":"Pelajari satu pertanyaan terbuka atau teknik mendengar dan praktikkan secara etis.","cue":"Sesi belajar","target":"1 kali/minggu"},
+    {"name":"Membaca atau belajar 15–20 menit","frequency":"Harian","minimum":"Baca buku atau materi yang relevan dengan tujuan pengembangan diri.","cue":"Slot belajar","target":"4 hari/minggu"},
+    {"name":"Meminta feedback dan mengevaluasi diri","frequency":"Bulanan","minimum":"Minta masukan spesifik dari orang tepercaya dan pilih satu hal untuk diperbaiki.","cue":"Akhir bulan","target":"1 kali/bulan"}
+  ]},
+  {"name":"Health","goal":"Membangun tubuh yang sehat dan bugar","habits":[
+    {"name":"Berjalan kaki","frequency":"Harian","minimum":"Mulai dari 15 menit; tingkatkan bertahap sesuai kondisi dan waktu.","cue":"Setelah makan/sore","target":"5 hari/minggu"},
+    {"name":"Latihan beban","frequency":"Mingguan","minimum":"Lakukan latihan seluruh tubuh dengan teknik aman dan beban sesuai kemampuan.","cue":"Slot olahraga","target":"3 kali/minggu"},
+    {"name":"Stretching atau mobility","frequency":"Harian","minimum":"Lakukan gerakan ringan 5 menit, terutama setelah duduk lama.","cue":"Pagi atau setelah kerja","target":"5 hari/minggu"},
+    {"name":"Memperbanyak makanan bergizi dan protein","frequency":"Harian","minimum":"Sertakan sumber protein dan sayur/buah dalam pilihan makan.","cue":"Waktu makan","target":"2 kali/hari"},
+    {"name":"Membatasi minuman manis dan gula tambahan","frequency":"Harian","minimum":"Pilih air putih lebih sering dan kurangi minuman berpemanis.","cue":"Saat memilih minuman","target":"5 hari/minggu"},
+    {"name":"Minum air putih secara cukup","frequency":"Harian","minimum":"Sediakan botol dan minum berkala; sesuaikan kebutuhan dan kondisi tubuh.","cue":"Sepanjang hari","target":"Setiap hari"},
+    {"name":"Menjaga jadwal tidur konsisten","frequency":"Harian","minimum":"Tetapkan jam mulai bersiap tidur dan kurangi layar menjelang tidur.","cue":"Malam","target":"5 hari/minggu"},
+    {"name":"Memantau berat badan dan lingkar perut","frequency":"Mingguan","minimum":"Ukur dalam kondisi serupa dan lihat tren, bukan fluktuasi harian.","cue":"Pagi hari yang sama","target":"1 kali/minggu"}
+  ]},
+  {"name":"Creative Business","goal":"Membangun aset dan bisnis kreatif","habits":[
+    {"name":"Mencatat masalah calon pelanggan","frequency":"Harian","minimum":"Catat pertanyaan, keluhan, atau kebutuhan audiens yang bisa dibantu.","cue":"Saat membaca DM/komentar","target":"3 hari/minggu"},
+    {"name":"Mencatat ide produk digital","frequency":"Mingguan","minimum":"Pilih ide yang menyelesaikan masalah spesifik dan punya calon pembeli jelas.","cue":"Sesi ideasi","target":"1 kali/minggu"},
+    {"name":"Mengembangkan produk digital","frequency":"Mingguan","minimum":"Kerjakan satu bagian kecil produk, worksheet, materi, atau tools.","cue":"Slot deep work","target":"2 sesi/minggu"},
+    {"name":"Memperbaiki produk berdasarkan feedback","frequency":"Bulanan","minimum":"Tinjau pertanyaan, komplain, penggunaan, dan testimoni; lakukan satu perbaikan.","cue":"Akhir bulan","target":"1 kali/bulan"},
+    {"name":"Mempelajari copywriting dan pemasaran","frequency":"Mingguan","minimum":"Pelajari satu konsep lalu terapkan pada konten/halaman penawaran.","cue":"Sesi belajar","target":"1 kali/minggu"},
+    {"name":"Melakukan aktivitas pemasaran atau penjualan","frequency":"Mingguan","minimum":"Buat satu aktivitas distribusi, promosi, email/DM yang relevan, atau penawaran.","cue":"Slot pemasaran","target":"2 kali/minggu"},
+    {"name":"Mencatat pendapatan dan biaya bisnis","frequency":"Mingguan","minimum":"Catat penjualan, biaya, refund, dan laba sederhana.","cue":"Akhir pekan","target":"1 kali/minggu"},
+    {"name":"Mengevaluasi bisnis dan penawaran","frequency":"Bulanan","minimum":"Tinjau produk, konversi, feedback, dan satu eksperimen bulan depan.","cue":"Akhir bulan","target":"1 kali/bulan"}
+  ]},
+  {"name":"Spiritual","goal":"Memperkuat hubungan dengan Tuhan dan hidup bermakna","habits":[
+    {"name":"Menjaga ibadah wajib tepat waktu","frequency":"Harian","minimum":"Bangun pengingat dan persiapan agar ibadah wajib lebih terjaga.","cue":"Waktu ibadah","target":"Setiap hari"},
+    {"name":"Meluangkan waktu untuk doa","frequency":"Harian","minimum":"Berdoa dengan sadar, tidak terburu-buru, dan menyampaikan rasa syukur serta harapan.","cue":"Setelah ibadah","target":"Setiap hari"},
+    {"name":"Membaca kitab suci","frequency":"Harian","minimum":"Mulai dari beberapa ayat atau satu halaman sesuai kemampuan.","cue":"Waktu tenang","target":"5 hari/minggu"},
+    {"name":"Melakukan refleksi diri","frequency":"Harian","minimum":"Tinjau niat, perilaku, dan hal yang perlu diperbaiki.","cue":"Sebelum tidur","target":"4 hari/minggu"},
+    {"name":"Membiasakan bersyukur","frequency":"Harian","minimum":"Sebutkan atau tulis tiga hal yang patut disyukuri.","cue":"Malam hari","target":"5 hari/minggu"},
+    {"name":"Melakukan sedekah atau kebaikan","frequency":"Mingguan","minimum":"Lakukan kebaikan sesuai kemampuan, tidak harus berupa uang.","cue":"Saat ada kesempatan","target":"1 kali/minggu"},
+    {"name":"Mengikuti kajian atau belajar agama","frequency":"Mingguan","minimum":"Ikuti kajian atau pelajari materi agama dari sumber tepercaya.","cue":"Waktu belajar","target":"1 kali/minggu"},
+    {"name":"Mengevaluasi niat dan makna hidup","frequency":"Bulanan","minimum":"Renungkan apakah pekerjaan, karya, dan pencapaian tetap sejalan dengan nilai spiritual.","cue":"Akhir bulan","target":"1 kali/bulan"}
+  ]}
+];
+
+const ROAD=[
+  ["Q1 · Jan–Mar","Stabilkan fondasi","Petakan arus kas, anggaran, utang/aset, dan sistem pencatatan.","Rapikan portofolio kerja; tetapkan pilar konten dan kalender produksi yang realistis.","Tetapkan ritual keluarga dan waktu pasangan; mulai jurnal refleksi.","Bangun kebiasaan jalan kaki, latihan beban bertahap, tidur, dan ibadah teratur.","Pilih satu produk utama; validasi masalah pelanggan dan rapikan penawaran."],
+  ["Q2 · Apr–Jun","Bangun konsistensi","Otomatiskan tabungan; mulai/kuatkan dana darurat sesuai kemampuan.","Tingkatkan kualitas konten; latihan kamera dan public speaking; ambil satu pengembangan kompetensi ASN.","Tambah aktivitas membaca/bermain anak; evaluasi pola komunikasi pasangan.","Naikkan konsistensi latihan; evaluasi tren lingkar perut dan energi.","Luncurkan/perbaiki produk; ukur penjualan, feedback, dan biaya."],
+  ["Q3 · Jul–Sep","Perluas kapasitas","Tinjau net worth dan strategi penghasilan tambahan.","Eksperimen kolaborasi/narasumber; dokumentasikan capaian profesional.","Rencanakan pengalaman keluarga; perkuat rutinitas parenting.","Pertahankan rutinitas saat jadwal sibuk; sesuaikan beban latihan.","Bangun funnel sederhana dan sistem distribusi konten/produk."],
+  ["Q4 · Oct–Dec","Konsolidasi & arah berikutnya","Evaluasi hasil finansial dan susun rencana 2028.","Review reputasi, kualitas konten, kompetensi, dan arah karier.","Evaluasi kualitas waktu keluarga dan kebutuhan pendidikan anak.","Review kesehatan, kebugaran, tidur, dan konsistensi spiritual.","Evaluasi profitabilitas produk; putuskan fokus bisnis 2028."]
+];
+
+const MONTHS=[
+  ["Januari","Audit & baseline","Catat arus kas; catat metrik Instagram; ukur baseline kesehatan."],
+  ["Februari","Rutinitas inti","Jadwalkan olahraga; waktu keluarga; ide konten; catat uang."],
+  ["Maret","Sistem dan evaluasi Q1","Review 90 hari; rapikan kalender; pilih fokus Q2."],
+  ["April","Kompetensi & konten","Belajar regulasi; latihan kamera; satu konten edukatif berkualitas."],
+  ["Mei","Produk digital","Riset pelanggan; perbaiki produk; uji penawaran."],
+  ["Juni","Keluarga & kesehatan","Quality time; latihan beban; evaluasi tidur."],
+  ["Juli","Distribusi & jejaring","Kolaborasi; outreach; dokumentasi capaian."],
+  ["Agustus","Sistem pemasaran","Uji copywriting; distribusi konten; catat konversi."],
+  ["September","Review kapasitas","Review beban; delegasi/otomasi; evaluasi kuartal."],
+  ["Oktober","Konsolidasi finansial","Review net worth; evaluasi laba; rapikan anggaran."],
+  ["November","Refleksi identitas","Minta feedback; dokumentasikan cerita; evaluasi hubungan."],
+  ["Desember","Tutup tahun & rencana 2028","Review SMART; rayakan progres; tetapkan 3 fokus 2028."]
+];
+
+const SMART=[
+  ["Financial","Keuangan terkendali & sumber pendapatan lebih beragam","Sistem anggaran, dana darurat, tabungan/investasi, dan pendapatan tambahan.","Rasio tabungan · bulan dana darurat · net worth"],
+  ["ASN Career","Kompetensi kepenghuluan & portofolio kerja terdokumentasi","Belajar regulasi, peningkatan pelayanan, dokumentasi, dan pengembangan diri.","Jam belajar · bukti kerja · pelatihan"],
+  ["Personal Brand","Audiens & reputasi relevan tumbuh konsisten","Jalankan kalender konten relationship/EI dengan evaluasi format.","Konten terbit · saves · shares · DM bermakna"],
+  ["Family","Waktu berkualitas & keterlibatan pengasuhan stabil","Jadwalkan waktu bebas ponsel, waktu pasangan, aktivitas anak, dan diskusi parenting.","Sesi keluarga · sesi pasangan · bermain/membaca"],
+  ["Personal Growth","Kecerdasan emosional, public speaking & coaching berkembang","Latihan refleksi, mendengar aktif, rekaman bicara, belajar coaching, dan feedback.","Jurnal · rekaman latihan · praktik coaching"],
+  ["Health","Kebugaran, kekuatan, tidur & lingkar perut membaik","Rutinitas jalan kaki, latihan beban, makan seimbang, tidur, dan pengukuran.","Sesi latihan · berat · lingkar perut · jam tidur"],
+  ["Creative Business","Produk digital menghasilkan pendapatan tervalidasi","Validasi masalah, perbaiki satu produk utama, jalankan penawaran, ukur laba.","Produk aktif · penjualan · omzet · laba"],
+  ["Spiritual","Ibadah & refleksi menjadi bagian stabil dari rutinitas","Jaga ibadah wajib, tilawah, doa, belajar agama, dan aksi kebaikan.","Konsistensi ibadah · belajar · refleksi"]
+];
+
+const PRIORITIES=[
+  ["Fondasi keuangan","Financial","Baseline lengkap, anggaran, dan sistem pencatatan berjalan.","Petakan pemasukan, pengeluaran, aset, kewajiban; susun anggaran.","Review mingguan dan tabungan sesuai kemampuan.","Review arus kas dan net worth; tetapkan fokus berikutnya.","Buat daftar rekening, aset, utang, dan biaya tetap."],
+  ["Ritme keluarga + kesehatan","Family / Health","Rutinitas minimum olahraga dan waktu hadir bersama keluarga stabil.","Tetapkan 3 slot olahraga dan ritual keluarga harian.","Review hambatan; sesuaikan durasi/slot.","Pertahankan pola yang paling mudah dijalankan.","Masukkan 3 slot olahraga ke kalender; sepakati ritual keluarga."],
+  ["Mesin konten + produk","Personal Brand / Creative Business","Kalender konten berjalan dan satu produk utama divalidasi/diperbaiki.","Tentukan pilar konten, slot produksi, dan masalah pelanggan.","Publikasikan konsisten; uji pesan/penawaran produk.","Evaluasi metrik dan putuskan iterasi berikutnya.","Pilih satu produk utama dan rencanakan dua konten minggu ini."]
+];
+
+const KEY="lifeBlueprint2027_v2";
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const fmtDate=iso=>iso?new Date(iso+"T12:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"—";
+const datePlus=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let anchorOnly=false, toastTimer=null;
+function notify(msg="Tersimpan"){
+  const t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1600);
+}
+
+const freshState=()=>({
+  habits:{}, anchors:{}, fields:{},
+  projects:[], tasks:[], sprints:[], activeSprintId:null,
+  dailyLogs:[], sprintNotes:{}
+});
+
+let state=(()=>{
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY));
+    return {...freshState(),...(raw||{}),
+      habits:(raw&&raw.habits)||{}, anchors:(raw&&raw.anchors)||{}, fields:(raw&&raw.fields)||{},
+      projects:(raw&&raw.projects)||[], tasks:(raw&&raw.tasks)||[], sprints:(raw&&raw.sprints)||[],
+      dailyLogs:(raw&&raw.dailyLogs)||[], sprintNotes:(raw&&raw.sprintNotes)||{}
+    };
+  }catch{return freshState()}
+})();
+
+function save(silent=true){
+  localStorage.setItem(KEY,JSON.stringify(state));
+  updateStats();
+  if(!silent)notify("Perubahan tersimpan");
+}
+
+function goTab(tab){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.tab)));
+
+function activeSprint(){return state.sprints.find(s=>s.id===state.activeSprintId)||null}
+function projectName(id){return state.projects.find(p=>p.id===id)?.name||"Tanpa proyek"}
+
+function updateStats(){
+  const done=Object.values(state.habits).filter(Boolean).length;
+  const anchors=Object.values(state.anchors).filter(Boolean).length;
+  $("doneCount").textContent=done;
+  $("anchorCount").textContent=anchors;
+  $("overallProgress").style.width=(done/64*100)+"%";
+  $("progressText").textContent=Math.round(done/64*100)+"% dari 64 kebiasaan ditandai selesai";
+
+  const s=activeSprint();
+  if(s){
+    const ts=state.tasks.filter(t=>t.sprintId===s.id);
+    const d=ts.filter(t=>t.status==="done").length;
+    const rate=ts.length?Math.round(d/ts.length*100):0;
+    const rem=Math.max(0,Math.ceil((new Date(s.end+"T23:59:59")-new Date())/86400000));
+    $("sprintStat").textContent="#"+s.number;
+    $("sprintSub").textContent=fmtDate(s.start)+" – "+fmtDate(s.end);
+    $("sprintTitle").textContent="Sprint #"+s.number+" · "+s.goal;
+    $("sprintMeta").textContent=projectName(s.projectId)+" · "+fmtDate(s.start)+" – "+fmtDate(s.end);
+    $("sActiveTasks").textContent=ts.length-d;
+    $("sDoneTasks").textContent=d;
+    $("sDaysLeft").textContent=rem+" hr";
+    $("sRate").textContent=rate+"%";
+    $("sBar").style.width=rate+"%";
+  }else{
+    $("sprintStat").textContent="—";
+    $("sprintSub").textContent="Belum ada sprint";
+    $("sprintTitle").textContent="Belum ada sprint aktif";
+    $("sprintMeta").textContent="Buat proyek, tambahkan task kecil, lalu mulai sprint 7 hari.";
+    $("sActiveTasks").textContent=0;$("sDoneTasks").textContent=0;$("sDaysLeft").textContent="—";$("sRate").textContent="0%";$("sBar").style.width="0%";
+  }
+}
+
+function renderAreas(){
+  $("areaCards").innerHTML=AREAS.map((a,i)=>`
+    <button class="area-card" onclick="openAreaHabits('${esc(a.name)}')">
+      <b>${String(i+1).padStart(2,"0")} · ${esc(a.name)}</b>
+      <span>${esc(a.goal)}</span>
+      <span class="small" style="margin-top:6px">8 kebiasaan →</span>
+    </button>`).join("");
+  $("areaFilter").innerHTML='<option value="all">Semua area</option>'+AREAS.map(a=>`<option>${esc(a.name)}</option>`).join("");
+}
+
+function openAreaHabits(name){
+  $("areaFilter").value=name;
+  renderHabits();
+  goTab("habits");
+}
+
+function toggleAnchorFilter(){
+  anchorOnly=!anchorOnly;
+  $("anchorOnlyBtn").textContent=anchorOnly?"Filter: Jangkar saja":"Filter: Semua";
+  $("anchorOnlyBtn").classList.toggle("primary",anchorOnly);
+  renderHabits();
+}
+
+function renderHabits(){
+  const area=$("areaFilter").value, freq=$("freqFilter").value, q=$("habitSearch").value.toLowerCase();
+  let html="";
+  AREAS.forEach((a,ai)=>{
+    if(area!=="all"&&a.name!==area)return;
+    const items=a.habits.map((h,i)=>({...h,id:ai+"-"+i})).filter(h=>{
+      if(freq!=="all"&&h.frequency!==freq)return false;
+      if(anchorOnly&&!state.anchors[h.id])return false;
+      return [h.name,h.minimum,a.name].join(" ").toLowerCase().includes(q);
+    });
+    if(!items.length)return;
+    html+=`<div style="margin:16px 0"><h3>${esc(a.name)} <span class="small">· ${esc(a.goal)}</span></h3><div class="habit-list">`;
+    html+=items.map(h=>`
+      <div class="habit ${state.habits[h.id]?"done":""}">
+        <input type="checkbox" ${state.habits[h.id]?"checked":""} onchange="toggleHabit('${h.id}',this.checked)">
+        <div>
+          <b class="habit-name">${esc(h.name)}</b>
+          <div class="small">${esc(h.minimum)}</div>
+          <div class="small">Pemicu: ${esc(h.cue)} · Target: ${esc(h.target)}</div>
+        </div>
+        <div class="habit-meta">
+          <button class="pill ${state.anchors[h.id]?"anchor":""}" onclick="toggleAnchor('${h.id}')">${state.anchors[h.id]?"★ Jangkar":"☆ Jangkar"}</button>
+          <span class="pill">${esc(h.frequency)}</span>
+        </div>
+      </div>`).join("");
+    html+=`</div></div>`;
+  });
+  $("habitGroups").innerHTML=html||'<div class="empty">Tidak ada kebiasaan yang cocok dengan filter.</div>';
+}
+
+function toggleHabit(id,val){state.habits[id]=val;save();renderHabits();notify(val?"Habit ditandai selesai":"Centang dilepas")}
+function toggleAnchor(id){state.anchors[id]=!state.anchors[id];save();renderHabits();notify(state.anchors[id]?"Ditandai habit jangkar":"Dihapus dari jangkar")}
+
+function renderMandala(){
+  const grid=$("mandalaGrid");grid.innerHTML="";
+  const m=Array.from({length:9},()=>Array(9).fill(null));
+  const blocks=[[0,0],[0,3],[0,6],[3,0],[3,6],[6,0],[6,3],[6,6]];
+  AREAS.forEach((a,idx)=>{
+    const [r,c]=blocks[idx];
+    const coords=[[r,c],[r,c+1],[r,c+2],[r+1,c],[r+1,c+2],[r+2,c],[r+2,c+1],[r+2,c+2]];
+    coords.forEach((p,k)=>m[p[0]][p[1]]={type:"habit",text:a.habits[k].name});
+    m[r+1][c+1]={type:"area",text:a.name};
+  });
+  const names=["Financial","ASN Career","Personal Brand","Family","Personal Growth","Health","Creative Business","Spiritual"];
+  [[3,3],[3,4],[3,5],[4,3],[4,5],[5,3],[5,4],[5,5]].forEach((p,i)=>m[p[0]][p[1]]={type:"domain",text:names[i]});
+  m[4][4]={type:"center",text:"THE LIFE I WANT"};
+  m.flat().forEach(cell=>{
+    const d=document.createElement("div");
+    d.className="cell "+(cell?cell.type:"");
+    d.textContent=cell?cell.text:"";
+    grid.appendChild(d);
+  });
+}
+
+function bindField(key,label,placeholder="Tulis di sini...",rows=3){
+  const val=state.fields[key]??"";
+  return `<div><label class="field-label">${esc(label)}</label><textarea rows="${rows}" data-field="${esc(key)}" placeholder="${esc(placeholder)}" oninput="onFieldInput(this)">${esc(val)}</textarea></div>`;
+}
+
+function onFieldInput(el){
+  state.fields[el.dataset.field]=el.value;
+  localStorage.setItem(KEY,JSON.stringify(state));
+}
+
+function renderPriorities(){
+  $("priorityRows").innerHTML=PRIORITIES.map((p,i)=>`
+    <div class="card" style="box-shadow:none;background:#fafbfc;margin:12px 0">
+      <div class="kicker">Prioritas ${i+1} · ${esc(p[1])}</div>
+      <h3 style="margin-top:4px">${esc(p[0])}</h3>
+      <p class="small" style="margin:0 0 10px">${esc(p[2])}</p>
+      <div class="review-grid">
+        ${bindField("p_"+i+"_30","Milestone 30 hari",p[3],2)}
+        ${bindField("p_"+i+"_60","Milestone 60 hari",p[4],2)}
+        ${bindField("p_"+i+"_90","Milestone 90 hari",p[5],2)}
+        ${bindField("p_"+i+"_wk","Langkah minggu ini",p[6],2)}
+      </div>
+    </div>`).join("");
+}
+
+function renderSmart(){
+  $("smartRows").innerHTML=SMART.map((g,i)=>`
+    <div class="goal-row">
+      <div><b>${esc(g[0])}</b><div class="small" style="margin-top:4px">${esc(g[1])}</div></div>
+      <div><div class="small" style="margin-bottom:6px"><b>Aksi:</b> ${esc(g[2])}</div>${bindField("smart_"+i+"_base","Baseline saat ini","Isi kondisi awal...",2)}</div>
+      <div><div class="small" style="margin-bottom:6px"><b>Ukuran:</b> ${esc(g[3])}</div>${bindField("smart_"+i+"_target","Target 31 Des 2027","Isi target realistis...",2)}</div>
+    </div>`).join("");
+}
+
+function renderRoadmap(){
+  $("roadmapRows").innerHTML=ROAD.map(r=>`
+    <div class="card" style="box-shadow:none;background:#fafbfc;margin:10px 0">
+      <div class="kicker">${esc(r[0])}</div>
+      <h3 style="margin:4px 0 8px">${esc(r[1])}</h3>
+      <div class="review-grid">
+        ${["Financial","Career + Personal Brand","Family + Growth","Health + Spiritual","Creative Business"].map((lab,i)=>`<div><b class="small">${lab}</b><p class="small" style="color:var(--ink);margin:2px 0">${esc(r[i+2])}</p></div>`).join("")}
+      </div>
+    </div>`).join("");
+
+  $("monthRows").innerHTML=MONTHS.map((m,i)=>{
+    const cur=state.fields["month_"+i+"_st"]||"Belum mulai";
+    const opts=["Belum mulai","Berjalan","Selesai","Ditunda"].map(o=>`<option ${cur===o?"selected":""}>${o}</option>`).join("");
+    return `<tr><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td><td><select data-field="month_${i}_st" onchange="onFieldInput(this);notify()">${opts}</select></td></tr>`;
+  }).join("");
+}
+
+function renderReviews(){
+  const w=[
+    ["win","Kemenangan minggu ini"],["consistent","Kebiasaan paling konsisten"],
+    ["missed","Yang terlewat & penyebabnya"],["learned","Pembelajaran utama"],
+    ["next","Satu fokus minggu depan"],["balance","Skor keseimbangan (1–10) & catatan"]
+  ];
+  $("weeklyFields").innerHTML=w.map(x=>bindField("wk_"+x[0],x[1],"",2)).join("");
+
+  $("reviewMonth").innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("");
+  $("reviewMonth").onchange=renderMonthlyFields;
+  renderMonthlyFields();
+}
+
+function renderMonthlyFields(){
+  const mIdx=$("reviewMonth").value||"0";
+  $("monthlyFields").innerHTML=AREAS.map((a,i)=>bindField(`mo_${mIdx}_${i}`,a.name,"Progres, hambatan, dan penyesuaian...",2)).join("")
+    +bindField(`mo_${mIdx}_all`,"Refleksi umum bulan ini","Apa yang paling bermakna atau perlu diubah?",2);
+}
+
+// SCRUM 7 HARI
+function addProject(){
+  const name=$("projectName").value.trim();
+  if(!name)return alert("Isi nama proyek terlebih dahulu.");
+  state.projects.push({id:uid(),name,domain:$("projectDomain").value,createdAt:todayISO()});
+  $("projectName").value="";
+  save(false);renderScrum();
+}
+
+function addTask(){
+  const title=$("taskTitle").value.trim();
+  const projectId=$("taskProject").value;
+  if(!title)return alert("Isi nama task terlebih dahulu.");
+  if(!projectId)return alert("Buat proyek terlebih dahulu.");
+  state.tasks.push({
+    id:uid(),title,projectId,
+    estimate:$("taskEstimate").value,
+    definition:$("taskDefinition").value.trim(),
+    priority:$("taskPriority").value,
+    status:"backlog",sprintId:null,createdAt:todayISO()
+  });
+  $("taskTitle").value="";$("taskDefinition").value="";
+  save(false);renderScrum();
+}
+
+function pullTask(id){
+  const s=activeSprint();
+  const t=state.tasks.find(x=>x.id===id);
+  if(!t)return;
+  if(s){t.sprintId=s.id;t.status="todo";notify("Masuk ke Sprint Board")}
+  else{t.status="planned";notify("Ditandai masuk sprint berikutnya")}
+  save();renderScrum();
+}
+
+function returnToBacklog(id){
+  const t=state.tasks.find(x=>x.id===id);
+  if(!t)return;
+  t.sprintId=null;t.status="backlog";
+  save(false);renderScrum();
+}
+
+function deleteTask(id){
+  if(!confirm("Hapus task ini?"))return;
+  state.tasks=state.tasks.filter(t=>t.id!==id);
+  save(false);renderScrum();
+}
+
+function moveTask(id,status){
+  const t=state.tasks.find(x=>x.id===id);
+  if(!t)return;
+  t.status=status;
+  save();renderScrum();notify("Status diperbarui");
+}
+
+function startSprint(){
+  const projectId=$("sprintProject").value;
+  const goal=$("sprintGoal").value.trim();
+  const start=$("sprintStart").value||todayISO();
+  if(!projectId)return alert("Pilih proyek fokus.");
+  if(!goal)return alert("Tuliskan Sprint Goal yang spesifik.");
+  const prev=activeSprint();
+  if(prev&&!prev.closedAt){
+    if(!confirm("Sprint sebelumnya masih aktif. Tutup sprint lama dan mulai sprint baru?"))return;
+    prev.closedAt=todayISO();prev.status="closed";
+  }
+  const s={id:uid(),number:state.sprints.length+1,projectId,goal,start,end:datePlus(start,6),status:"active"};
+  state.sprints.push(s);
+  state.activeSprintId=s.id;
+  state.tasks.filter(t=>t.status==="planned"&&!t.sprintId).forEach(t=>{t.sprintId=s.id;t.status="todo"});
+  $("sprintGoal").value="";
+  save(false);renderScrum();
+}
+
+function renderScrum(){
+  const opts=state.projects.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.domain)}</option>`).join("");
+  ["taskProject","sprintProject"].forEach(id=>{
+    const el=$(id),prev=el.value;
+    el.innerHTML=opts||'<option value="">Buat proyek dulu</option>';
+    if(prev&&state.projects.some(p=>p.id===prev))el.value=prev;
+  });
+  const pf=$("backlogProjectFilter"),prevPf=pf.value;
+  pf.innerHTML='<option value="all">Semua proyek</option>'+state.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
+  if(prevPf)pf.value=prevPf;
+
+  renderBacklog();renderBoard();renderDaily();renderSprintHistory();loadSprintNote();
+}
+
+function renderBacklog(){
+  const f=$("backlogFilter").value, pf=$("backlogProjectFilter").value;
+  const rank={High:0,Medium:1,Low:2};
+  const items=state.tasks.filter(t=>{
+    if(pf!=="all"&&t.projectId!==pf)return false;
+    if(f==="done")return t.status==="done";
+    if(f==="sprint")return !!t.sprintId&&t.status!=="done";
+    if(f==="backlog")return !t.sprintId&&t.status!=="done";
+    return true;
+  }).sort((a,b)=>rank[a.priority]-rank[b.priority]);
+
+  $("backlogList").innerHTML=items.length?items.map(t=>`
+    <div class="task">
+      <h4>${esc(t.title)}</h4>
+      <p>${esc(projectName(t.projectId))} · ${esc(t.estimate)}${t.definition?" · "+esc(t.definition):""}</p>
+      <span class="tag">${t.priority}</span>
+      <span class="tag">${t.status==="done"?"Done":t.status==="planned"?"Siap sprint":t.sprintId?"Di sprint":"Backlog"}</span>
+      <div class="task-actions">
+        ${t.status==="backlog"?`<button class="btn sm" onclick="pullTask('${t.id}')">Ambil ke sprint</button>`:""}
+        ${t.status==="planned"||t.sprintId?`<button class="btn sm" onclick="returnToBacklog('${t.id}')">Ke backlog</button>`:""}
+        <button class="btn sm" onclick="deleteTask('${t.id}')">Hapus</button>
+      </div>
+    </div>`).join(""):'<div class="empty">Belum ada task di filter ini.</div>';
+}
+
+function renderBoard(){
+  const s=activeSprint();
+  const cols=[["todo","To Do"],["doing","In Progress"],["review","Review"],["done","Done"]];
+  $("boardColumns").innerHTML=cols.map(([st,label])=>{
+    const list=s?state.tasks.filter(t=>t.sprintId===s.id&&t.status===st):[];
+    return `<div class="col"><b>${label} <span class="small">(${list.length})</span></b>`+
+      (list.map(t=>`
+        <div class="task">
+          <h4>${esc(t.title)}</h4>
+          <p>${esc(t.estimate)} · ${esc(t.priority)}${t.definition?" · "+esc(t.definition):""}</p>
+          <div class="task-actions">
+            ${st!=="todo"?`<button class="btn sm" onclick="moveTask('${t.id}','todo')">To Do</button>`:""}
+            ${st!=="doing"?`<button class="btn sm" onclick="moveTask('${t.id}','doing')">Mulai</button>`:""}
+            ${st!=="review"?`<button class="btn sm" onclick="moveTask('${t.id}','review')">Review</button>`:""}
+            ${st!=="done"?`<button class="btn sm" onclick="moveTask('${t.id}','done')">Done</button>`:""}
+          </div>
+        </div>`).join("")||'<div class="empty">Kosong</div>')+`</div>`;
+  }).join("");
+}
+
+function saveDaily(){
+  const entry={
+    id:uid(),date:todayISO(),
+    yesterday:$("dailyYesterday").value.trim(),
+    today:$("dailyToday").value.trim(),
+    blocker:$("dailyBlocker").value.trim(),
+    energy:$("dailyEnergy").value
+  };
+  if(!entry.yesterday&&!entry.today&&!entry.blocker)return alert("Isi minimal satu kolom check-in.");
+  const idx=state.dailyLogs.findIndex(x=>x.date===entry.date);
+  if(idx>=0)state.dailyLogs[idx]=entry;else state.dailyLogs.unshift(entry);
+  $("dailyYesterday").value="";$("dailyToday").value="";$("dailyBlocker").value="";
+  save(false);renderDaily();
+}
+
+function renderDaily(){
+  $("dailyHistory").innerHTML=state.dailyLogs.slice(0,7).map(l=>`
+    <div class="task">
+      <b>${fmtDate(l.date)}</b> <span class="tag">Energi ${esc(l.energy)}/5</span>
+      <p><b>Progres:</b> ${esc(l.yesterday||"-")}</p>
+      <p><b>Fokus:</b> ${esc(l.today||"-")}</p>
+      <p><b>Hambatan:</b> ${esc(l.blocker||"-")}</p>
+    </div>`).join("")||'<div class="empty">Belum ada check-in harian.</div>';
+}
+
+function loadSprintNote(){
+  const s=activeSprint();
+  const n=(s&&state.sprintNotes[s.id])||{};
+  $("revOutput").value=n.output||"";$("revLesson").value=n.lesson||"";
+  $("revRetro").value=n.retro||"";$("revExp").value=n.exp||"";
+}
+
+function saveSprintNote(){
+  const s=activeSprint();
+  if(!s)return alert("Belum ada sprint aktif.");
+  state.sprintNotes[s.id]={
+    output:$("revOutput").value,lesson:$("revLesson").value,
+    retro:$("revRetro").value,exp:$("revExp").value,savedAt:todayISO()
+  };
+  save(false);renderSprintHistory();
+}
+
+function closeSprint(){
+  const s=activeSprint();
+  if(!s)return alert("Tidak ada sprint aktif.");
+  if(!confirm("Tutup sprint ini? Task yang belum Done akan dikembalikan ke backlog."))return;
+  s.status="closed";s.closedAt=todayISO();
+  state.tasks.filter(t=>t.sprintId===s.id&&t.status!=="done").forEach(t=>{t.sprintId=null;t.status="backlog"});
+  state.activeSprintId=null;
+  save(false);renderScrum();
+}
+
+function renderSprintHistory(){
+  $("sprintHistory").innerHTML=state.sprints.slice().reverse().map(s=>{
+    const d=state.tasks.filter(t=>t.sprintId===s.id&&t.status==="done").length;
+    return `<div class="task"><b>Sprint #${s.number} · ${esc(projectName(s.projectId))}</b> <span class="tag">${s.status}</span> <span class="tag">${d} Done</span><p>${fmtDate(s.start)} – ${fmtDate(s.end)} · ${esc(s.goal)}</p></div>`;
+  }).join("")||'<div class="empty">Belum ada riwayat sprint.</div>';
+}
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="life-blueprint-2027-"+todayISO()+".json";a.click();URL.revokeObjectURL(a.href);
+  notify("Backup JSON diunduh");
+}
+
+function importBackup(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      state={...freshState(),...data};
+      localStorage.setItem(KEY,JSON.stringify(state));
+      alert("Backup berhasil dipulihkan.");location.reload();
+    }catch(e){alert("File JSON tidak valid: "+e.message)}
+  };
+  r.readAsText(file);
+}
+
+function resetAllData(){
+  if(!confirm("Hapus seluruh data Life Blueprint di browser ini?"))return;
+  localStorage.removeItem(KEY);location.reload();
+}
+
+$("areaFilter").addEventListener("change",renderHabits);
+$("freqFilter").addEventListener("change",renderHabits);
+$("habitSearch").addEventListener("input",renderHabits);
+$("backlogFilter").addEventListener("change",renderBacklog);
+$("backlogProjectFilter").addEventListener("change",renderBacklog);
+$("sprintStart").value=todayISO();
+
+renderAreas();renderMandala();renderHabits();renderPriorities();renderSmart();renderRoadmap();renderReviews();renderScrum();updateStats();
+</script>
+</body>
+</html>
